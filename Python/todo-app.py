@@ -1,17 +1,18 @@
-#Que deberia hacer la app?
-#4. Borrar tareas
+#Test of a simple to-do app displayed on the terminal.
+#Date: 03/12/2026
+
+#---IMPORTS---#
 import os
 
+#---CLASSES---#
 class StoredTask:
     def __init__(self, id, text, completed):
         self.id = id
         self.text = text
         self.completed = completed
+
     def mark_as_complete(self):
         self.completed = True
-
-    def update_id(self):
-        self.id = int(self.id)-1
 
     def display_task(self):
         display = str(self.id) + "-> " + self.text
@@ -19,10 +20,25 @@ class StoredTask:
             display += " -> COMPLETED"
         return display
 
+#---VARIABLES---#
 tasks = []
 new_task = ""
 command = "NONE"
 file_name = "tasks.txt"
+
+#---FUNCTIONS---#
+def find_index_of_task(id) -> int:
+    found = False
+    i = 0
+    while i < len(tasks) and not found:
+        found = int(tasks[i].id) == id
+        if not found:
+            i += 1
+    if not found:
+        i -= 1
+    return i
+
+#---MAIN CODE---#
 print("--- TODO LIST---")
 while True:
     command = input("Please, write the command you want to do (write 'HELP' for a list of commands): ")
@@ -35,30 +51,33 @@ while True:
             break
         case "NEW":
             new_task = input("Please, write the new task you want to add:\n")
-            tasks.append(StoredTask(len(tasks) +1, new_task, False))
-            print("Task with id " + str(tasks[len(tasks)-1].id) + " added.")
+            new_id = 1
+            if len(tasks) > 0:
+                new_id = int(tasks[len(tasks)-1].id) + 1
+            tasks.append(StoredTask(new_id, new_task, False))
+            print("-Task with id " + str(new_id) + " added.-")
         case "ERASE":
             if len(commands) == 1:
                 print("Please write an id.")
                 continue
             id = int(commands[1])
-            if id > len(tasks) or id <= 0:
+            index = find_index_of_task(id)
+            if index == -1:
                 print("Task with id " + commands[1] + " does not exist.")
             else:
-                tasks.pop(id-1)
-                for i in range(id, len(tasks)-1):
-                    tasks[i].update_id()
-                print("Task with id marked as completed.")
+                tasks.pop(index)
+                print("-Task removed.-")
         case "COMPLETE":
             if len(commands) == 1:
                 print("Please write an id.")
                 continue
             id = int(commands[1])
-            if id > len(tasks) or id <= 0:
+            index = find_index_of_task(id)
+            if index == -1:
                 print("Task with id " + commands[1] + " does not exist.")
             else:
-                tasks[id-1].mark_as_complete()
-                print("Task with id marked as completed.")
+                tasks[index].mark_as_complete()
+                print("-Task marked as completed.-")
         case "SHOW":
             if len(tasks) == 0:
                 print("EMPTY TASK LIST.")
