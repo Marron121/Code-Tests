@@ -1,0 +1,7 @@
+--CURRENT TASKS--
+1->  Tarea 1 aqui presente -> COMPLETED
+2->  Tarea 2 aqui presente -> COMPLETED
+3->  Tarea 3 aqui presente -> COMPLETED
+4->  Tarea 4 aqui presente -> COMPLETED
+5->  Tarea 5 aqui presente -> COMPLETED
+-END OF LIST-
